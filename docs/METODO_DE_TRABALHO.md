@@ -47,9 +47,11 @@ Foram recebidos:
 - `sitemap.zip`, contendo 49 entradas: páginas HTML, CSS, JavaScript, imagens, vídeos, sitemap e README.
 - Repositório GitHub `Vini-Luchetti/Project-Club-Pets`, branch `main`.
 
-Observação de consistência: o README do ZIP e o README do GitHub não são idênticos. O README do GitHub descreve uma estrutura de diretórios que não corresponde integralmente aos arquivos de raiz observados no ZIP. A comparação completa dos arquivos e dos respectivos conteúdos deve ser concluída antes de definir qual cópia é a referência final de cada arquivo.
+Auditoria comparativa concluída em 14/12/2026: o ZIP contém 47 arquivos e a árvore `main` contém 50 arquivos. Há 43 caminhos em comum; 39 foram confirmados idênticos pelo hash Git e 4 apresentam conteúdo diferente (`README.md`, `caldeirao.html`, `video.html` e `img/pingo.png`). Os caminhos exclusivos do ZIP são `Screenshot_3.png`, `img/doca.png`, `img/filomena.png` e `img/rui.png`. Os caminhos exclusivos do GitHub são `.cpanel.yml`, `Geral_Zona/helena.html`, `Geral_Zona/helena2.html`, `Geral_Zona/nomes e descrições.txt`, `anima/fogoazul.mp4`, `img/Doca.png` e `img/Rui.png`. Diferenças de maiúsculas/minúsculas em nomes de arquivos devem ser tratadas como diferenças reais, especialmente em hospedagem Linux.
 
-Arquivos centrais inspecionados no GitHub: `README.md`, `index.html`, `home.html`, `script.js`, `caldeirao.html`, `style.css`.
+A auditoria funcional inicial também encontrou referências locais ausentes no ZIP: `home.html` aponta para `img/stela.png`, mas o arquivo disponível é `img/Stela.png`; `pagina3.html` referencia `img/seu_pet.png`; `pagina4.html` referencia `img/luna.png` e `img/misterio.png`. Essas referências precisam ser corrigidas ou os arquivos correspondentes recuperados antes de uma publicação. O fluxo de login também contém chamadas a `fazerLogin()` nas páginas internas, mas essa função não foi localizada nos arquivos JavaScript/HTML examinados.
+
+A comparação detalhada está em `docs/AUDITORIA_BASELINE_2026-12-14.md`.
 
 ## Primeira etapa — Fundação
 
