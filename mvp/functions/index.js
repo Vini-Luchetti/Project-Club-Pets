@@ -59,8 +59,14 @@ exports.createGuardian = onCall(async (request) => {
     const existing = await tx.get(guardianRef);
     if (existing.exists) return { guardian: existing.data(), alreadyCreated: true };
 
-    const nameSnap = await tx.get(nameRef);
+    const suggestionRef = db.collection("guardianNameSuggestions").doc(uid);
+    const [nameSnap, suggestionSnap] = await Promise.all([tx.get(nameRef), tx.get(suggestionRef)]);
     if (nameSnap.exists) throw new HttpsError("already-exists", "Esse nome já está em uso.");
+    if (!suggestionSnap.exists ||
+        suggestionSnap.data().expiresAt < Date.now() ||
+        !suggestionSnap.data().names.includes(normalized)) {
+      throw new HttpsError("failed-precondition", "Gere uma nova lista e escolha um dos nomes apresentados.");
+    }
 
     const guardian = {
       uid,
@@ -75,6 +81,7 @@ exports.createGuardian = onCall(async (request) => {
 
     tx.create(nameRef, { uid, createdAt: FieldValue.serverTimestamp() });
     tx.create(guardianRef, guardian);
+    tx.delete(suggestionRef);
     tx.create(db.collection("publicProfiles").doc(publicId), {
       publicId,
       displayName,
