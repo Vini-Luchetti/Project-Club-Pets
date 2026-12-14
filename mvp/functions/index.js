@@ -88,7 +88,7 @@ exports.createGuardian = onCall(async (request) => {
       publicId,
       displayName,
       displayNameNormalized: normalized,
-      visibility: "public",
+      visibility: "private",
       status: "active",
       createdAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp()
@@ -100,7 +100,7 @@ exports.createGuardian = onCall(async (request) => {
     tx.create(db.collection("publicProfiles").doc(publicId), {
       publicId,
       displayName,
-      visibility: "public",
+      visibility: "private",
       createdAt: FieldValue.serverTimestamp()
     });
     return { guardian: { ...guardian, createdAt: null, updatedAt: null }, alreadyCreated: false };
