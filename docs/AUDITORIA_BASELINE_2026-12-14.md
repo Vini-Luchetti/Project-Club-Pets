@@ -24,8 +24,8 @@ Comparação do ZIP `sitemap.zip` (cópia baixada do site publicado, segundo inf
 ### Exclusivos do GitHub
 
 - `.cpanel.yml` (vazio)
-- `Geral_Zona/helena.html`
-- `Geral_Zona/helena2.html`
+- `Geral_Zona/princess.html` (renomeado nesta etapa)
+- `Geral_Zona/princess2.html` (renomeado nesta etapa)
 - `Geral_Zona/nomes e descrições.txt`
 - `anima/fogoazul.mp4`
 - `img/Doca.png`
