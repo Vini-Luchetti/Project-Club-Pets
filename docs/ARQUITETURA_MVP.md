@@ -193,3 +193,31 @@ Após validar as decisões de identidade e escopo, implementar apenas:
 - leitura da coleção.
 
 Adoção paga com moeda, quiz e demais mecânicas entram depois que a persistência e a recuperação estiverem comprovadas.
+
+
+## 12. Implementação inicial registrada em `mvp/`
+
+Foi criada uma área isolada da aplicação legada, com:
+- `public/index.html`, `styles.css` e `app.js`: tela inicial do ritual de entrada.
+- `public/firebase-config.example.js`: modelo de configuração web; o arquivo real é local e ignorado pelo Git.
+- `functions/index.js`: funções callable para sugerir nomes, consultar o Guardião atual e criar a identidade.
+- `firestore.rules`: nega escrita direta do cliente e restringe leitura de dados privados.
+- `firebase.json`, `firestore.indexes.json`, `package.json` e `.gitignore`: base dos emuladores e desenvolvimento local.
+
+### Limites conhecidos desta entrega
+
+- A sessão anônima usa persistência local do Firebase Authentication; isso atende F5 e retorno no mesmo navegador enquanto os dados do navegador permanecerem disponíveis.
+- Não existe ainda vinculação de e-mail nem recuperação em outro dispositivo.
+- Não existe ainda inventário, moeda, adoção, criatura inicial, ranking, quizzes ou Caldeirão.
+- O fluxo de nomes é fechado: o backend emite sugestões temporárias e só aceita uma delas para criar o Guardião.
+- A criação de Guardião ainda precisa ser exercitada no Firebase Emulator Suite, incluindo testes concorrentes de nomes e regras Firestore.
+- App Check, monitoramento, políticas de retenção e backup devem ser configurados antes de abrir a aplicação ao público.
+- A região de Functions está configurada como `southamerica-east1`, sujeita à confirmação no projeto Firebase escolhido.
+
+### Próxima validação
+
+1. Criar projeto Firebase de desenvolvimento.
+2. Conectar CLI e configurar `firebase-config.js` localmente.
+3. Instalar dependências e executar Authentication, Firestore e Functions Emulator.
+4. Testar criação, atualização de página e retorno de sessão.
+5. Criar testes automatizados para regras e funções antes de ampliar o modelo.
