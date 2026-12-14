@@ -7,7 +7,8 @@
     "dev": "http-server public -p 5173 -c-1",
     "emulators": "firebase emulators:start --only auth,firestore,functions",
     "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes",
-    "deploy:functions": "firebase deploy --only functions"
+    "deploy:functions": "firebase deploy --only functions",
+    "install:functions": "npm --prefix functions install"
   },
   "devDependencies": {
     "firebase-tools": "^14.0.0",
