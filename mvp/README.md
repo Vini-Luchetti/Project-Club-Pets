@@ -24,9 +24,10 @@ Ainda não há projeto Firebase conectado nem credenciais reais. A aplicação e
 1. Copie `public/firebase-config.example.js` para `public/firebase-config.js`.
 2. Preencha a configuração web do projeto Firebase.
 3. Execute `npm install` na raiz `mvp/`.
-4. Execute `npm run emulators` para iniciar Authentication, Firestore e Functions Emulator.
-5. Em outro terminal, execute `npm run dev`.
-6. Abra o endereço informado pelo servidor local.
+4. Execute `npm run install:functions` para instalar as dependências das Cloud Functions.
+5. Execute `npm run emulators` para iniciar Authentication, Firestore e Functions Emulator.
+6. Em outro terminal, execute `npm run dev`.
+7. Abra o endereço informado pelo servidor local.
 
 O arquivo `firebase-config.js` é ignorado pelo Git. Nunca coloque credenciais administrativas ou chaves privadas nele.
 
