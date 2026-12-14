@@ -10,6 +10,7 @@ Esta pasta contém a nova aplicação, separada do site legado na raiz do reposi
 - Sugestão de nomes a partir de vocabulário fechado.
 - Firestore com regras de leitura restritas e escrita de jogo somente pelo backend.
 - Emuladores locais configurados.
+- Testes unitários do domínio de nomes com `node:test`.
 
 Ainda não há projeto Firebase conectado nem credenciais reais. A aplicação exibirá instruções até que `public/firebase-config.js` seja criado a partir do modelo.
 
@@ -24,10 +25,11 @@ Ainda não há projeto Firebase conectado nem credenciais reais. A aplicação e
 1. Copie `public/firebase-config.example.js` para `public/firebase-config.js`.
 2. Preencha a configuração web do projeto Firebase.
 3. Execute `npm install` na raiz `mvp/`.
-4. Execute `npm run install:functions` para instalar as dependências das Cloud Functions.
-5. Execute `npm run emulators` para iniciar Authentication, Firestore e Functions Emulator.
-6. Em outro terminal, execute `npm run dev`.
-7. Abra o endereço informado pelo servidor local.
+4. Entre em `mvp/functions/` e execute `npm install` (ou use `npm run install:functions` a partir de `mvp/`).
+5. Execute `npm test` dentro de `mvp/functions/` para validar as regras básicas de nomes.
+6. Execute `npm run emulators` na raiz `mvp/` para iniciar Authentication, Firestore e Functions Emulator.
+7. Em outro terminal, execute `npm run dev`.
+8. Abra o endereço informado pelo servidor local.
 
 O arquivo `firebase-config.js` é ignorado pelo Git. Nunca coloque credenciais administrativas ou chaves privadas nele.
 
