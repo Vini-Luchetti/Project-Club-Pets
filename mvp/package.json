@@ -1,0 +1,16 @@
+{
+  "name": "clube-do-corvo-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Primeira base técnica do Clube do Corvo",
+  "scripts": {
+    "dev": "http-server public -p 5173 -c-1",
+    "emulators": "firebase emulators:start --only auth,firestore,functions",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes",
+    "deploy:functions": "firebase deploy --only functions"
+  },
+  "devDependencies": {
+    "firebase-tools": "^14.0.0",
+    "http-server": "^14.1.1"
+  }
+}
