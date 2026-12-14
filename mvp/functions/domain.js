@@ -5,7 +5,7 @@ const SUFFIXES = ["vale", "thorn", "wyn", "raven", "mora", "drake", "lune", "vex
 const RESERVED = new Set(["admin", "administrator", "moderador", "moderator", "suporte", "support", "corvus", "princess", "clube", "corvo"]);
 
 function normalizeName(value) {
-  return String(value).normalize("NFKD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  return String(value).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 function makeName() {
