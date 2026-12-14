@@ -2,7 +2,13 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/fireba
 import { getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFunctions, httpsCallable, connectFunctionsEmulator } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
 import { getFirestore, connectFirestoreEmulator } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-import { firebaseConfig, useEmulators } from "./firebase-config.js";
+let firebaseConfig = {};
+let useEmulators = true;
+try {
+  ({ firebaseConfig, useEmulators } = await import("./firebase-config.js"));
+} catch {
+  // A configuração local ainda não foi criada; a tela explica o próximo passo.
+}
 
 const $ = (id) => document.getElementById(id);
 const status = $("status");
