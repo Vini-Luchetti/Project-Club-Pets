@@ -113,7 +113,7 @@ Este projeto faz parte de um ecossistema maior construído sob a marca **Corvus*
 
 ## Contexto
 
-Desenvolvido no ambiente **Corvus Rex**, dedicado à mini-cliente Helena. O projeto foi construído com auxílio de IA para fins de entretenimento e educação tecnológica — e porque tios que sabem programar têm obrigação de fazer coisas legais para sobrinhas.
+Desenvolvido no ambiente **Corvus Rex**, dedicado à mini-cliente Corvus Princess. O projeto foi construído com auxílio de IA para fins de entretenimento e educação tecnológica — e porque tios que sabem programar têm obrigação de fazer coisas legais para sobrinhas.
 
 ---
 
