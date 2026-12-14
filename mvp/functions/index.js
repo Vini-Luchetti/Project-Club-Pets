@@ -27,9 +27,24 @@ function requireAuth(request) {
 }
 
 exports.suggestGuardianNames = onCall(async (request) => {
-  requireAuth(request);
+  const uid = requireAuth(request);
   const names = new Set();
-  while (names.size < 5) names.add(makeName());
+  let attempts = 0;
+  while (names.size < 5 && attempts < 80) {
+    attempts += 1;
+    const candidate = makeName();
+    const normalized = normalizeName(candidate);
+    if (RESERVED.has(normalized)) continue;
+    const taken = await db.collection("guardianNames").doc(normalized).get();
+    if (!taken.exists) names.add(candidate);
+  }
+  if (names.size === 0) {
+    throw new HttpsError("resource-exhausted", "Não foi possível sugerir nomes agora.");
+  }
+  await db.collection("guardianNameSuggestions").doc(uid).set({
+    names: [...names].map(normalizeName),
+    expiresAt: Date.now() + 10 * 60 * 1000
+  });
   return { names: [...names] };
 });
 
