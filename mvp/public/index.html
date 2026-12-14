@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111018">
+  <meta name="description" content="Clube do Corvo — um universo de criaturas para descobrir, colecionar e evoluir.">
+  <title>Clube do Corvo</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="raven" aria-hidden="true">🐦‍⬛</div>
+      <p class="eyebrow">UM UNIVERSO DE DESCOBERTAS</p>
+      <h1>Clube do Corvo</h1>
+      <p class="intro">Toda criatura tem uma história. Toda coleção começa com uma descoberta.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="welcome-title">
+      <p class="eyebrow">RITUAL DE ENTRADA</p>
+      <h2 id="welcome-title">Vamos conhecer seu Guardião?</h2>
+      <p id="status" class="status" role="status">Preparando o portal...</p>
+
+      <div id="setup-warning" class="notice" hidden>
+        <strong>O portal ainda está sendo preparado.</strong>
+        <p>Para ativar o acesso, falta conectar a configuração do projeto Firebase. Nenhum dado será perdido ou criado nesta tela.</p>
+      </div>
+
+      <div id="entry" hidden>
+        <button id="generate-name" class="button secondary" type="button">Gerar nomes de Guardião</button>
+        <div id="name-options" class="name-options" aria-label="Sugestões de nome"></div>
+        <button id="create-guardian" class="button" type="button" disabled>Confirmar meu Guardião</button>
+      </div>
+
+      <div id="profile" hidden>
+        <div class="profile-mark">✦</div>
+        <h2 id="guardian-name"></h2>
+        <p class="muted">Sua identidade está salva neste dispositivo.</p>
+        <p class="guardian-id" id="guardian-id"></p>
+      </div>
+    </section>
+
+    <footer>Um portal para explorar com imaginação e responsabilidade.</footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

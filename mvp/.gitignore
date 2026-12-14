@@ -1,0 +1,8 @@
+node_modules/
+.firebase/
+.firebaserc
+public/firebase-config.js
+.env
+.env.*
+*.log
+.DS_Store
