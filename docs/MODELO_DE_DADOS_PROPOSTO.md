@@ -178,3 +178,42 @@ Todas devem verificar autenticação, propriedade, limites, versão das regras, 
 ## 7. Próxima validação
 
 Antes de criar coleções reais, validar o fluxo de conta e recuperação, desenhar exemplos completos de documentos e transações (adoção, quiz, evolução e cruzamento), estimar consultas/custos e preparar regras de segurança testáveis no emulador.
+
+
+## 8. Identidade permanente, nome composto e exclusão — decisões de produto
+
+### Nome do Guardião
+- Nome público composto por duas partes: `firstName` e `lastName`.
+- O nome completo normalizado será único e permanentemente reservado, mesmo após exclusão.
+- Gerador futuro baseado em listas separadas e aprovadas; o atual gerador de prefixo+sufixo não é a solução final aprovada.
+- Validar cada parte e a combinação completa contra palavras proibidas, nomes reservados, impersonação e personagens/marcas protegidos ou reconhecíveis.
+- A validação de unicidade e reserva será feita no servidor.
+- Critérios de similaridade e listas finais ainda serão especificados.
+
+### Identificador
+- Cada Guardião recebe um ID interno único, imutável e intransferível.
+- Não confundir UID de autenticação, ID interno do Guardião e eventual código público para localizar jogadores.
+- O uso do formato `CRV-...` como identificador de destino para trocas não foi decidido.
+
+### Exclusão
+- Criar operação backend de exclusão completa e idempotente.
+- Remover perfil, coleção, criaturas, carteira, ledger/dados de jogo, materiais, conquistas, quizzes, progresso e vínculos de autenticação, respeitando retenções legais aplicáveis.
+- Preservar apenas tombstone mínimo de nome/ID para impedir reutilização; sem perfil ativo ou dados de jogo.
+- Cancelar/resolver negociações pendentes antes de finalizar.
+- Implementar confirmação reforçada e estado de exclusão para permitir retomar com segurança caso haja falha parcial.
+
+## 9. Economia — direção aprovada
+
+- Uma moeda principal gratuita, sem dinheiro real e sem moeda externa.
+- Nome, símbolo e rótulo visual ainda não definidos; armazenar identidade da moeda em configuração/catalogue e manter código interno estável, evitando strings repetidas no código.
+- Ingredientes e materiais do Caldeirão são itens, não moedas.
+- Quizzes diários, desafios semanais, missões e conquistas serão fontes de emissão.
+- Sem loteria ou recompensa paga aleatória; recompensas e condições deverão ser previsíveis.
+- Definir limites, valores, custos, emissão total e mecanismos antiabuso antes de ativar economia.
+
+## 10. Recuperação de conta — direção aprovada
+
+- Métodos desejados: link de e-mail e Google, sem senha tradicional.
+- Vincular ambos à mesma conta Firebase existente, preservando UID e Guardião.
+- Validar no Emulator Suite com contas fictícias antes de teste integrado real.
+- Não solicitar ao usuário que compartilhe e-mail ou credenciais no chat.
