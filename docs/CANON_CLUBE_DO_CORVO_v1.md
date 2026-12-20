@@ -169,3 +169,38 @@ Planejar exportações/cópias de segurança periódicas do banco, além da pers
 ## 13. Regra de preservação
 
 Nenhuma publicação ou migração poderá substituir o site público sem backup e validação. Dados de jogadores deverão ser preservados em migrações futuras, com plano de reversão e testes de integridade.
+
+
+## 14. Identidade permanente, nomes e exclusão de conta — decisões aprovadas em 20/12/2026
+
+- O nome do Guardião será composto por **nome + sobrenome**, apresentados separadamente (exemplo: Corvus Dust).
+- O nome completo será único e ficará permanentemente reservado, inclusive após exclusão da conta. Não poderá ser reutilizado.
+- Cada Guardião terá um identificador próprio, único, imutável e intransferível. A conta/identidade não poderá ser vendida, transferida ou trocada entre jogadores.
+- O formato e a finalidade de um eventual código público de localização/convite ainda não foram definidos. Não assumir que o identificador interno ou o exemplo `CRV-...` será usado como código de destino para trocas.
+- O gerador usará listas separadas de nomes e sobrenomes aprovados. A geração, a validação de palavras proibidas, a unicidade e a reserva definitiva ocorrerão no servidor.
+- A política de nomes deverá bloquear insultos, conteúdo discriminatório, sexual ou ofensivo, termos administrativos, tentativas de impersonação e nomes de personagens/marcas protegidos ou reconhecíveis (ex.: Pato Donald). A política deverá considerar combinações e variações óbvias, não apenas correspondência literal.
+- As listas definitivas, critérios de similaridade, processo de revisão e eventuais exceções ainda serão desenhados antes da implementação. Não aprovar automaticamente o atual gerador procedural de prefixos/sufixos.
+
+### Exclusão de conta
+
+- O produto oferecerá uma opção explícita de exclusão de conta, com confirmação reforçada e aviso de irreversibilidade.
+- A exclusão removerá os dados de jogo associados: perfil, coleção/galeria, moedas, materiais, conquistas, progresso, quizzes, histórico de jogo e vínculos de autenticação, observadas as obrigações legais e de segurança aplicáveis.
+- Para cumprir a regra de não reutilização, poderá permanecer um registro mínimo de tombstone/reserva contendo somente os identificadores e a chave normalizada indispensáveis para impedir reutilização de nome e ID. Esse registro não será uma conta ativa nem um perfil consultável.
+- Trocas pendentes, bloqueios de negociação e outras operações em andamento deverão ser cancelados ou resolvidos de forma segura antes da exclusão.
+- A exclusão deverá ser implementada como fluxo de backend idempotente, auditável e resistente a falhas parciais; não será uma simples exclusão feita pelo navegador.
+
+## 15. Economia — direção aprovada em 20/12/2026
+
+- O jogo terá uma única moeda principal, gratuita, sem compra com dinheiro real e sem moedas externas.
+- O nome, símbolo e identidade visual da moeda ainda não foram escolhidos. Não espalhar rótulos de moeda em strings ou código; usar identificador interno estável e metadados configuráveis.
+- Materiais de criação (ingredientes, fragmentos, escamas etc.) são itens, não moedas.
+- Quizzes diários e desafios semanais serão fontes planejadas de emissão de moeda, além de missões e conquistas.
+- Recompensas serão previsíveis e baseadas em participação/desempenho e regras publicadas; não haverá loteria ou sorteio pago.
+- Valores, limites, cadência, custos e balanceamento permanecem pendentes de desenho.
+
+## 16. Recuperação de conta — direção aprovada em 20/12/2026
+
+- Oferecer vinculação e acesso por link de e-mail e por Google, sem senha tradicional.
+- Ambos os provedores deverão estar vinculados à mesma identidade Firebase/UID existente, sem criar Guardião duplicado.
+- Testes iniciais serão feitos com contas fictícias no Emulator Suite. Nenhum endereço de e-mail precisa ser enviado à assistente.
+- A implementação deverá preservar o Guardião de teste existente durante os testes de vinculação, salvo autorização posterior para apagá-lo.
