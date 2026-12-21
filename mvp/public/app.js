@@ -18,7 +18,6 @@ const warning = $("setup-warning");
 let auth;
 let functions;
 let selectedName = null;
-let nameOptions = [];
 
 function showStatus(message) { status.textContent = message; }
 
@@ -27,21 +26,25 @@ function isConfigured() {
     firebaseConfig?.projectId && firebaseConfig.projectId !== "SEU-PROJETO";
 }
 
-function renderNames(names) {
-  nameOptions = names;
+function renderNames(options) {
   selectedName = null;
   $("create-guardian").disabled = true;
   $("name-options").replaceChildren();
-  names.forEach((name) => {
+
+  options.forEach((option) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "name-option";
-    button.textContent = name;
+    button.textContent = option.displayName;
     button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-label", `Selecionar ${option.firstName} ${option.lastName}`);
     button.addEventListener("click", () => {
-      selectedName = name;
-      $("name-options").querySelectorAll("button").forEach((el) => el.setAttribute("aria-pressed", String(el === button)));
+      selectedName = option;
+      $("name-options").querySelectorAll("button").forEach((el) =>
+        el.setAttribute("aria-pressed", String(el === button))
+      );
       $("create-guardian").disabled = false;
+      showStatus(`Você escolheu ${option.displayName}. Confirme para registrar seu Guardião.`);
     });
     $("name-options").append(button);
   });
@@ -62,7 +65,6 @@ async function start() {
   if (useEmulators) {
     connectFirestoreEmulator(db, "127.0.0.1", 8080);
     connectFunctionsEmulator(functions, "127.0.0.1", 5001);
-    // Authentication emulator: configure before first auth operation.
     const { connectAuthEmulator } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js");
     connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
   }
@@ -86,7 +88,7 @@ async function start() {
         showProfile(result.data.guardian);
       } else {
         entry.hidden = false;
-        showStatus("Sua sessão está pronta. Gere algumas opções de nome.");
+        showStatus("Sua sessão está pronta. Gere cinco combinações de nome e sobrenome.");
       }
     } catch (error) {
       showStatus("A sessão foi iniciada, mas não foi possível consultar seu Guardião.");
@@ -95,28 +97,40 @@ async function start() {
   });
 
   $("generate-name").addEventListener("click", async () => {
+    const button = $("generate-name");
+    button.disabled = true;
     try {
       showStatus("Consultando o Livro dos Nomes...");
-      const suggest = httpsCallable(functions, "suggestGuardianNames");
+      const suggest = httpsCallable(functions, "suggestCompoundGuardianNames");
       const result = await suggest();
-      renderNames(result.data.names);
-      showStatus("Escolha o nome que acompanhará suas descobertas.");
+      renderNames(result.data.options);
+      showStatus("Escolha uma das cinco combinações de nome e sobrenome.");
     } catch (error) {
       showStatus("Não foi possível gerar nomes agora. Tente novamente.");
       console.error(error);
+    } finally {
+      button.disabled = false;
     }
   });
 
   $("create-guardian").addEventListener("click", async () => {
     if (!selectedName) return;
-    $("create-guardian").disabled = true;
+    const button = $("create-guardian");
+    button.disabled = true;
     try {
-      const create = httpsCallable(functions, "createGuardian");
-      const result = await create({ displayName: selectedName });
+      const create = httpsCallable(functions, "createCompoundGuardian");
+      const result = await create({
+        firstName: selectedName.firstName,
+        lastName: selectedName.lastName
+      });
       showProfile(result.data.guardian);
     } catch (error) {
-      showStatus(error.code === "functions/already-exists" ? "Esse nome acabou de ser escolhido. Gere novas opções." : "Não foi possível criar o Guardião. Tente novamente.");
-      $("create-guardian").disabled = false;
+      showStatus(error.code === "functions/already-exists"
+        ? "Esse nome acabou de ser reservado. Gere novas opções."
+        : error.code === "functions/failed-precondition"
+          ? "As sugestões expiraram. Gere uma nova lista."
+          : "Não foi possível criar o Guardião. Tente novamente.");
+      button.disabled = false;
       console.error(error);
     }
   });
