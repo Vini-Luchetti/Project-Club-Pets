@@ -10,7 +10,7 @@ Esta pasta contém a nova aplicação, separada do site legado na raiz do reposi
 - Firestore com regras restritivas e escrita de dados críticos somente pelo backend.
 - Emuladores locais de Authentication, Firestore e Functions configurados.
 - Testes unitários do domínio e testes automatizados das regras do Firestore.
-- Motor inicial de nomes compostos em `functions/guardian-name.js`, isolado do fluxo atual de cadastro. Ele ainda não substitui o gerador legado nem está ligado à interface.
+- Motor de nomes compostos integrado ao novo fluxo de cadastro: cinco sugestões estruturadas, validação no backend, reserva transacional do nome completo e Guardian ID interno separado do UID e do código público. O fluxo legado permanece disponível para compatibilidade.
 - Plano de identidade e segurança: `../docs/PLANO_IDENTIDADE_E_SEGURANCA.md`.
 
 O projeto Firebase `clube-do-corvo` já foi criado. A configuração web local fica em `public/firebase-config.js`, ignorada pelo Git. Cada ambiente de desenvolvimento precisa configurar seu próprio arquivo a partir de `public/firebase-config.example.js`.
@@ -39,7 +39,7 @@ O arquivo `firebase-config.js` é ignorado pelo Git. Nunca coloque credenciais a
 - Firebase Auth UID, Guardian ID e eventual código público de localização são conceitos distintos.
 - O cliente não pode gravar diretamente documentos de Guardião ou carteira.
 - As Functions validam a sessão autenticada e executam operações privilegiadas no servidor.
-- O motor de nomes compostos é uma base isolada; o cadastro atual ainda usa o fluxo legado de nome único até que a migração seja implementada e testada.
+- O cadastro novo utiliza nomes compostos. O fluxo legado permanece no backend temporariamente para compatibilidade. A integração precisa ser validada localmente antes de qualquer homologação.
 - E-mail por link, Google, exclusão de conta, coleção, adoção, saldo, trocas e ranking ainda não estão implementados.
 - A sessão anônima persiste no navegador atual, mas não equivale a recuperação entre dispositivos. Para isso, será necessário vincular e verificar um método permanente de autenticação.
 
