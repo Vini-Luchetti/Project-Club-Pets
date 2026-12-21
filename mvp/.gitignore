@@ -6,3 +6,4 @@ public/firebase-config.js
 .env.*
 *.log
 .DS_Store
+.emulator-data/
