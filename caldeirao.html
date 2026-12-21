@@ -197,11 +197,11 @@
             // 1. O Texto que VOCÊ precisa (Escondido no sistema)
             promptLimpoInvisivel = `CRIATIVUS, RITUAL DE ADOÇÃO (Controle Parental Ativado: Classificação 12 anos): Gere a imagem de ${base} na cor ${cor}, com o poder de ${poder} e usando ${acessorio}. Estilo 'creepy-cute' (assustador mas fofo, vibe Tim Burton). O bicho deve parecer radical, perigoso ou monstruoso, mas ter uma expressão levemente carismática ou doce. Fundo escuro e misterioso.`;
 
-            // 2. O Texto que a HELENA vai ler (Curto e Assustador)
-            const textoParaHelena = `Invocando ${base} de cor ${cor} que pode ${poder}...`;
+            // 2. O texto que a Corvus Princess vai ler (Curto e Assustador)
+            const textoParaPrincess = `Invocando ${base} de cor ${cor} que pode ${poder}...`;
             
-            // Aplica a maldição do Glitch no texto da Helena
-            document.getElementById('textoPrompt').innerText = aplicarGlitch(textoParaHelena);
+            // Aplica a maldição do Glitch no texto da Princess
+            document.getElementById('textoPrompt').innerText = aplicarGlitch(textoParaPrincess);
             document.getElementById('resultado-feitico').style.display = 'block';
         }
 

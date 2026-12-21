@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /guardians/{guardianUid} {
+      allow get: if signedIn() && request.auth.uid == guardianUid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /publicProfiles/{publicId} {
+      allow get, list: if resource.data.visibility == "public";
+      allow create, update, delete: if false;
+    }
+
+    match /guardianNames/{normalizedName} {
+      allow read, write: if false;
+    }
+
+    match /creatureCatalog/{speciesId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /wallets/{guardianUid} {
+      allow read: if signedIn() && request.auth.uid == guardianUid;
+      allow write: if false;
+    }
+
+    match /walletLedger/{entryId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

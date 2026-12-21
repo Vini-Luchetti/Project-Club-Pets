@@ -5,7 +5,7 @@
 █▄▄ █▄▄ █▄█ █▄█ ██▄   █▄▀ █▄█   █▄▄ █▄█ █▀▄ ▀▄▀ █▄█
 ```
 
-**Portal místico de adoção de pets · estilo Tim Burton · feito com carinho para Helena**
+**Portal místico de adoção de pets · estilo Tim Burton · feito com carinho para Corvus Princess**
 
 [![HTML5](https://img.shields.io/badge/HTML5-estrutura-e34c26?style=flat-square&logo=html5&logoColor=white&labelColor=1a1a2e)](https://developer.mozilla.org/pt-BR/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-animações-1572b6?style=flat-square&logo=css3&logoColor=white&labelColor=1a1a2e)](https://developer.mozilla.org/pt-BR/docs/Web/CSS)
@@ -18,7 +18,7 @@
 
 ## O projeto
 
-O **Clube do Corvo** é um portal web interativo com estética *creepy-cute* — pense Tim Burton encontrando um catálogo de adoção de bichinhos. Foi desenvolvido como presente para Helena (a Pinguinho), com um objetivo duplo: proporcionar uma experiência lúdica e segura com tecnologia, e introduzir conceitos básicos de programação de forma acessível.
+O **Clube do Corvo** é um portal web interativo com estética *creepy-cute* — pense Tim Burton encontrando um catálogo de adoção de bichinhos. Foi desenvolvido como presente para Corvus Princess, com um objetivo duplo: proporcionar uma experiência lúdica e segura com tecnologia, e introduzir conceitos básicos de programação de forma acessível.
 
 > ⚠️ **Uso supervisionado:** Recomendado sempre com acompanhamento de um Guardião.
 
@@ -104,7 +104,7 @@ Este projeto faz parte de um ecossistema maior construído sob a marca **Corvus*
 
 | Projeto | Descrição |
 |---|---|
-| **Clube do Corvo** | Este repositório — portal de pets para a Helena |
+| **Clube do Corvo** | Este repositório — portal de pets para Corvus Princess |
 | [CorvusPDF](https://github.com/Vini-Luchetti/corvus-pdf) | Ferramenta de manipulação de PDFs |
 | [Corvus Labs](https://geralzona.com) | Hub de projetos e ferramentas |
 | Corvus One | Assistente local com IA *(em construção)* |
@@ -113,7 +113,7 @@ Este projeto faz parte de um ecossistema maior construído sob a marca **Corvus*
 
 ## Contexto
 
-Desenvolvido no ambiente **Corvus Rex**, dedicado à mini-cliente Helena. O projeto foi construído com auxílio de IA para fins de entretenimento e educação tecnológica — e porque tios que sabem programar têm obrigação de fazer coisas legais para sobrinhas.
+Desenvolvido no ambiente **Corvus Rex**, dedicado à mini-cliente Corvus Princess. O projeto foi construído com auxílio de IA para fins de entretenimento e educação tecnológica — e porque tios que sabem programar têm obrigação de fazer coisas legais para sobrinhas.
 
 ---
 

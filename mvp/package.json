@@ -1,0 +1,21 @@
+{
+  "name": "clube-do-corvo-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Primeira base técnica do Clube do Corvo",
+  "scripts": {
+    "dev": "http-server public -p 5173 -c-1",
+    "emulators": "firebase emulators:start --only auth,firestore,functions",
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes",
+    "deploy:functions": "firebase deploy --only functions",
+    "install:functions": "npm --prefix functions install",
+    "test:rules": "node --test rules-tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "firebase-tools": "^14.0.0",
+    "http-server": "^14.1.1",
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "firebase": "^11.10.0"
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+}
