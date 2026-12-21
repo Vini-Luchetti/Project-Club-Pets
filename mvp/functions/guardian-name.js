@@ -17,8 +17,7 @@ const LAST_NAMES = Object.freeze([
   "Westbrook", "Wintermere", "Brightwell", "Duskmantle", "Mistwood", "Wilder"
 ]);
 
-// Bloqueios conservadores para nomes de personagens/identidades reconhecíveis.
-// A lista é dado de política, não uma garantia de detecção de toda marca ou IP.
+// Política inicial conservadora. Não representa detecção perfeita de marcas/IP.
 const RESERVED_PARTS = new Set([
   "admin", "administrator", "moderator", "moderador", "support", "suporte",
   "donald", "mickey", "minnie", "batman", "superman", "spiderman",
@@ -44,26 +43,31 @@ function normalizeFullName(firstName, lastName) {
   return normalizeNamePart(firstName) + normalizeNamePart(lastName);
 }
 
-function isAllowedPart(value, catalog) {
-  const normalized = normalizeNamePart(value);
-  return typeof value === "string" &&
-    catalog.some((entry) => normalizeNamePart(entry) === normalized) &&
-    !RESERVED_PARTS.has(normalized);
-}
-
 function validateGuardianName(candidate) {
-  if (!candidate || typeof candidate !== "object") {
+  if (!candidate || typeof candidate !== "object" ||
+      typeof candidate.firstName !== "string" ||
+      typeof candidate.lastName !== "string") {
     return { valid: false, reason: "invalid-shape" };
   }
 
   const { firstName, lastName } = candidate;
-  if (!isAllowedPart(firstName, FIRST_NAMES) || !isAllowedPart(lastName, LAST_NAMES)) {
-    return { valid: false, reason: "not-in-approved-catalog" };
-  }
+  const normalizedFirst = normalizeNamePart(firstName);
+  const normalizedLast = normalizeNamePart(lastName);
+  const normalizedFullName = normalizedFirst + normalizedLast;
 
-  const normalizedFullName = normalizeFullName(firstName, lastName);
+  // Aplicar a política antes da checagem de catálogo evita que uma futura
+  // inclusão acidental de um termo reservado o torne válido.
   if (RESERVED_FULL_NAMES.has(normalizedFullName)) {
     return { valid: false, reason: "reserved-full-name" };
+  }
+  if (RESERVED_PARTS.has(normalizedFirst) || RESERVED_PARTS.has(normalizedLast)) {
+    return { valid: false, reason: "reserved-part" };
+  }
+
+  const firstAllowed = FIRST_NAMES.some((entry) => normalizeNamePart(entry) === normalizedFirst);
+  const lastAllowed = LAST_NAMES.some((entry) => normalizeNamePart(entry) === normalizedLast);
+  if (!firstAllowed || !lastAllowed) {
+    return { valid: false, reason: "not-in-approved-catalog" };
   }
 
   return {
@@ -76,7 +80,6 @@ function validateGuardianName(candidate) {
 }
 
 function makeGuardianName() {
-  // Tentativas limitadas: falha de forma explícita se o catálogo ficar saturado.
   for (let attempt = 0; attempt < 100; attempt += 1) {
     const firstName = FIRST_NAMES[crypto.randomInt(FIRST_NAMES.length)];
     const lastName = LAST_NAMES[crypto.randomInt(LAST_NAMES.length)];
