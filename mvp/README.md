@@ -6,44 +6,43 @@ Esta pasta contém a nova aplicação, separada do site legado na raiz do reposi
 
 - Frontend mínimo com Firebase Authentication anônimo.
 - Sessão persistida pelo SDK no navegador.
-- Criação de identidade de Guardião no backend.
-- Sugestão de nomes a partir de vocabulário fechado.
-- Firestore com regras de leitura restritas e escrita de jogo somente pelo backend.
-- Emuladores locais configurados.
-- Testes unitários do domínio de nomes com `node:test`.
-- Testes automatizados das regras do Firestore com o Emulator Suite.
+- Criação e consulta de identidade de Guardião no backend.
+- Firestore com regras restritivas e escrita de dados críticos somente pelo backend.
+- Emuladores locais de Authentication, Firestore e Functions configurados.
+- Testes unitários do domínio e testes automatizados das regras do Firestore.
+- Motor inicial de nomes compostos em `functions/guardian-name.js`, isolado do fluxo atual de cadastro. Ele ainda não substitui o gerador legado nem está ligado à interface.
+- Plano de identidade e segurança: `../docs/PLANO_IDENTIDADE_E_SEGURANCA.md`.
 
-Ainda não há projeto Firebase conectado nem credenciais reais. A aplicação exibirá instruções até que `public/firebase-config.js` seja criado a partir do modelo.
+O projeto Firebase `clube-do-corvo` já foi criado. A configuração web local fica em `public/firebase-config.js`, ignorada pelo Git. Cada ambiente de desenvolvimento precisa configurar seu próprio arquivo a partir de `public/firebase-config.example.js`.
 
 ## Requisitos
 
-- Node.js 20 ou superior.
+- Node.js 22 (runtime configurado para Cloud Functions).
 - Firebase CLI.
-- Projeto Firebase (a criar posteriormente).
+- Dependências npm instaladas em `mvp/` e `mvp/functions/`.
 
 ## Preparação local
 
-1. Copie `public/firebase-config.example.js` para `public/firebase-config.js`.
-2. Preencha a configuração web do projeto Firebase.
-3. Execute `npm install` na raiz `mvp/`.
-4. Entre em `mvp/functions/` e execute `npm install` (ou use `npm run install:functions` a partir de `mvp/`).
-5. Execute `npm install` na raiz `mvp/` para instalar também as dependências dos testes de regras.
-6. Execute `npm test` dentro de `mvp/functions/` para validar as regras básicas de nomes.
-7. Execute `npm run emulators` na raiz `mvp/` para iniciar Authentication, Firestore e Functions Emulator.
-8. Em outro terminal, execute `npm run test:rules` na raiz `mvp/` para testar as regras contra o Firestore Emulator.
-9. Em outro terminal, execute `npm run dev`.
-10. Abra o endereço informado pelo servidor local.
+1. Se ainda não existir, copie `public/firebase-config.example.js` para `public/firebase-config.js` e preencha a configuração web do projeto.
+2. Execute `npm install` na raiz `mvp/`.
+3. Execute `npm install` em `mvp/functions/` (ou `npm run install:functions` a partir de `mvp/`).
+4. Execute `npm test` dentro de `mvp/functions/` para validar os testes unitários.
+5. Execute `npm run emulators` na raiz `mvp/` para iniciar Authentication, Firestore e Functions Emulator.
+6. Em outro terminal, execute `npm run test:rules` na raiz `mvp/` para testar as regras contra o Firestore Emulator.
+7. Em outro terminal, execute `npm run dev`.
+8. Abra o endereço informado pelo servidor local.
 
 O arquivo `firebase-config.js` é ignorado pelo Git. Nunca coloque credenciais administrativas ou chaves privadas nele.
 
 ## Observações de segurança
 
-- O ID de autenticação é interno; o ID público do Guardião é separado.
+- Firebase Auth UID, Guardian ID e eventual código público de localização são conceitos distintos.
 - O cliente não pode gravar diretamente documentos de Guardião ou carteira.
-- A função callable valida o usuário autenticado e cria a identidade no servidor.
-- O MVP ainda não implementa e-mail de recuperação, coleção, adoção, saldo ou ranking.
-- A recuperação entre dispositivos só estará disponível depois que um método de autenticação permanente for vinculado e verificado.
+- As Functions validam a sessão autenticada e executam operações privilegiadas no servidor.
+- O motor de nomes compostos é uma base isolada; o cadastro atual ainda usa o fluxo legado de nome único até que a migração seja implementada e testada.
+- E-mail por link, Google, exclusão de conta, coleção, adoção, saldo, trocas e ranking ainda não estão implementados.
+- A sessão anônima persiste no navegador atual, mas não equivale a recuperação entre dispositivos. Para isso, será necessário vincular e verificar um método permanente de autenticação.
 
 ## Região
 
-As Functions foram preparadas para `southamerica-east1` (São Paulo). Confirmar disponibilidade e configuração no projeto Firebase antes de implantar.
+As Functions estão configuradas para `southamerica-east1` (São Paulo). A implantação em produção exige revisão de configuração, segurança, custos e autorização explícita.
