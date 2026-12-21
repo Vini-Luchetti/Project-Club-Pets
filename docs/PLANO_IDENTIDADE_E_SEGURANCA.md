@@ -191,6 +191,10 @@ Ainda pendente:
 - revisar as regras e testes para o registro de IDs e nomes;
 - recuperação por e-mail/Google, exclusão e controles ampliados ainda não implementados.
 
-## 11. Limites desta etapa
+## 11. Proteção infantil e moderação
+
+A arquitetura de proteção infantil e moderação foi detalhada em `docs/PLANO_PROTECAO_INFANTIL_E_MODERACAO.md`. As diretrizes devem orientar o produto desde o MVP. Chat privado, mídia enviada por usuários, mural textual e outras formas de comunicação livre permanecem desativados até que os controles correspondentes estejam implementados, testados e juridicamente revisados.
+
+## 12. Limites desta etapa
 
 Este plano não significa que os controles já estejam implementados. Não autoriza deploy, alteração de dados de produção, mesclagem da PR, habilitação de cobrança ou exclusão do Guardião existente. Cada etapa será testada localmente e registrada antes de avançar.
