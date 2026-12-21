@@ -27,24 +27,18 @@ function isConfigured() {
 }
 
 function renderNames(options) {
-  selectedName = null;
-  $("create-guardian").disabled = true;
   $("name-options").replaceChildren();
-
   options.forEach((option) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "name-option";
     button.textContent = option.displayName;
-    button.setAttribute("aria-pressed", "false");
-    button.setAttribute("aria-label", `Selecionar ${option.firstName} ${option.lastName}`);
+    button.setAttribute("aria-label", `Usar ${option.displayName} como inspiração`);
     button.addEventListener("click", () => {
-      selectedName = option;
-      $("name-options").querySelectorAll("button").forEach((el) =>
-        el.setAttribute("aria-pressed", String(el === button))
-      );
-      $("create-guardian").disabled = false;
-      showStatus(`Você escolheu ${option.displayName}. Confirme para registrar seu Guardião.`);
+      $("first-name").value = option.firstName;
+      $("last-name").value = option.lastName;
+      $("first-name").focus();
+      showStatus(`${option.displayName} preenchido. Você pode editar os dois campos antes de confirmar.`);
     });
     $("name-options").append(button);
   });
@@ -88,7 +82,7 @@ async function start() {
         showProfile(result.data.guardian);
       } else {
         entry.hidden = false;
-        showStatus("Sua sessão está pronta. Gere cinco combinações de nome e sobrenome.");
+        showStatus("Sua sessão está pronta. Escolha uma sugestão ou escreva seu próprio nome e sobrenome.");
       }
     } catch (error) {
       showStatus("A sessão foi iniciada, mas não foi possível consultar seu Guardião.");
@@ -104,7 +98,7 @@ async function start() {
       const suggest = httpsCallable(functions, "suggestCompoundGuardianNames");
       const result = await suggest();
       renderNames(result.data.options);
-      showStatus("Escolha uma das cinco combinações de nome e sobrenome.");
+      showStatus("Sugestões prontas. Clique em uma para preencher os campos ou escreva seu próprio nome.");
     } catch (error) {
       showStatus("Não foi possível gerar nomes agora. Tente novamente.");
       console.error(error);
@@ -114,22 +108,29 @@ async function start() {
   });
 
   $("create-guardian").addEventListener("click", async () => {
-    if (!selectedName) return;
+    const firstName = $("first-name").value.trim();
+    const lastName = $("last-name").value.trim();
+    if (!firstName || !lastName) {
+      showStatus("Preencha o nome e o sobrenome.");
+      return;
+    }
     const button = $("create-guardian");
     button.disabled = true;
     try {
       const create = httpsCallable(functions, "createCompoundGuardian");
       const result = await create({
-        firstName: selectedName.firstName,
-        lastName: selectedName.lastName
+        firstName,
+        lastName
       });
       showProfile(result.data.guardian);
     } catch (error) {
       showStatus(error.code === "functions/already-exists"
-        ? "Esse nome acabou de ser reservado. Gere novas opções."
+        ? "Esse nome completo já está reservado. Escolha outro."
         : error.code === "functions/failed-precondition"
-          ? "As sugestões expiraram. Gere uma nova lista."
-          : "Não foi possível criar o Guardião. Tente novamente.");
+          ? "As sugestões expiraram. Gere novas sugestões antes de confirmar."
+          : error.code === "functions/invalid-argument"
+            ? "Nome inválido ou não permitido. Confira os campos e tente novamente."
+            : "Não foi possível criar o Guardião. Tente novamente.");
       button.disabled = false;
       console.error(error);
     }
