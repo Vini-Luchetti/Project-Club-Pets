@@ -32,9 +32,10 @@ test("rejeita partes que não pertencem aos catálogos", () => {
   assert.equal(validateGuardianName({ firstName: "Corvus", lastName: "SobrenomeLivre" }).valid, false);
 });
 
-test("rejeita termos reservados e nomes protegidos reconhecíveis", () => {
-  assert.equal(validateGuardianName({ firstName: "Donald", lastName: "Ashford" }).valid, false);
-  assert.equal(validateGuardianName({ firstName: "Corvus", lastName: "Mouse" }).valid, false);
+test("bloqueia termos reservados mesmo que sejam enviados fora do catálogo", () => {
+  assert.equal(validateGuardianName({ firstName: "Donald", lastName: "Ashford" }).reason, "reserved-part");
+  assert.equal(validateGuardianName({ firstName: "Corvus", lastName: "Mickey" }).reason, "reserved-part");
+  assert.equal(validateGuardianName({ firstName: "Pato", lastName: "Donald" }).reason, "reserved-full-name");
 });
 
 test("gera sugestões estruturadas com duas partes", () => {
