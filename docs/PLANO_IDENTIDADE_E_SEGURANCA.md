@@ -172,6 +172,25 @@ A identidade não estará pronta até que testes demonstrem:
 7. Expandir testes de segurança, abuso e integridade.
 8. Revisar dependências, App Check, backups, monitoramento e preparação de produção.
 
-## 10. Limites desta etapa
+## 10. Progresso de implementação — primeira integração
+
+Implementado na branch de desenvolvimento:
+- motor configurável inicial de nomes e sobrenomes separados;
+- callable para sugerir cinco combinações compostas, verificando reservas existentes;
+- callable de criação que valida a combinação no servidor e exige que ela pertença à lista temporária emitida para a sessão;
+- reserva do nome completo em transação Firestore, impedindo dupla reivindicação concorrente;
+- Guardian ID interno aleatório com registro próprio, distinto do Firebase UID e do código público CRV;
+- interface atualizada para exibir e selecionar nomes compostos;
+- fluxo legado mantido temporariamente para compatibilidade.
+
+Ainda pendente:
+- executar testes de integração com Functions e Firestore Emulator;
+- confirmar persistência e recuperação do Guardião após reiniciar os emuladores;
+- migrar ou tratar de forma assistida Guardiões legados sem inventar sobrenomes;
+- revisar a política de nomes protegidos e seus falsos positivos;
+- revisar as regras e testes para o registro de IDs e nomes;
+- recuperação por e-mail/Google, exclusão e controles ampliados ainda não implementados.
+
+## 11. Limites desta etapa
 
 Este plano não significa que os controles já estejam implementados. Não autoriza deploy, alteração de dados de produção, mesclagem da PR, habilitação de cobrança ou exclusão do Guardião existente. Cada etapa será testada localmente e registrada antes de avançar.
