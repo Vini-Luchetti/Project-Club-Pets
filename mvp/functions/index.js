@@ -143,7 +143,7 @@ exports.createCompoundGuardian = onCall(async (request) => {
     lastName: request.data?.lastName
   });
   if (!validated.valid) {
-    throw new HttpsError("invalid-argument", "Escolha uma das combinações de nome apresentadas pelo Clube.");
+    throw new HttpsError("invalid-argument", "Confira o formato e o conteúdo do nome e sobrenome.");
   }
 
   const guardianRef = db.collection("guardians").doc(uid);
@@ -161,13 +161,9 @@ exports.createCompoundGuardian = onCall(async (request) => {
     const allowed = suggestion?.type === "compound-v1" &&
       suggestion.expiresAt >= Date.now() &&
       Array.isArray(suggestion.options) &&
-      suggestion.options.some((option) =>
-        option.normalizedFullName === validated.normalizedFullName &&
-        option.firstName === validated.firstName &&
-        option.lastName === validated.lastName
-      );
+      suggestion.options.length === 5;
     if (!allowed) {
-      throw new HttpsError("failed-precondition", "Gere novas sugestões e escolha uma delas.");
+      throw new HttpsError("failed-precondition", "Gere sugestões antes de registrar seu nome.");
     }
 
     const guardianId = "GDN-" + crypto.randomBytes(16).toString("hex").toUpperCase();
