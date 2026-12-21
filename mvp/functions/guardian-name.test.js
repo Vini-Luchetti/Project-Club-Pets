@@ -20,19 +20,30 @@ test("catálogos mantêm nome e sobrenome separados", () => {
   assert.notEqual(FIRST_NAMES, LAST_NAMES);
 });
 
-test("valida uma combinação formada por entradas aprovadas", () => {
-  const result = validateGuardianName({ firstName: "Corvus", lastName: "Ashford" });
-  assert.equal(result.valid, true);
-  assert.equal(result.displayName, "Corvus Ashford");
-  assert.equal(result.normalizedFullName, "corvusashford");
+test("aceita nomes sugeridos e nomes próprios digitados pelo jogador", () => {
+  for (const candidate of [
+    { firstName: "Corvus", lastName: "Ashford" },
+    { firstName: "Davon", lastName: "Zion" },
+    { firstName: "Croud", lastName: "Novellis" }
+  ]) {
+    assert.equal(validateGuardianName(candidate).valid, true);
+  }
 });
 
-test("rejeita partes que não pertencem aos catálogos", () => {
-  assert.equal(validateGuardianName({ firstName: "NomeLivre", lastName: "Ashford" }).valid, false);
-  assert.equal(validateGuardianName({ firstName: "Corvus", lastName: "SobrenomeLivre" }).valid, false);
+test("normaliza espaços externos e preserva a forma de exibição", () => {
+  const result = validateGuardianName({ firstName: " Davon ", lastName: " Zion " });
+  assert.equal(result.displayName, "Davon Zion");
+  assert.equal(result.normalizedFullName, "davonzion");
 });
 
-test("bloqueia termos reservados mesmo que sejam enviados fora do catálogo", () => {
+test("rejeita nomes vazios, longos ou com caracteres não permitidos", () => {
+  assert.equal(validateGuardianName({ firstName: "A", lastName: "Zion" }).reason, "invalid-format");
+  assert.equal(validateGuardianName({ firstName: "Davon123", lastName: "Zion" }).reason, "invalid-format");
+  assert.equal(validateGuardianName({ firstName: "Davon", lastName: "Nome Sobrenome" }).reason, "invalid-format");
+  assert.equal(validateGuardianName({ firstName: "D".repeat(25), lastName: "Zion" }).reason, "invalid-format");
+});
+
+test("bloqueia termos administrativos e personagens protegidos", () => {
   assert.equal(validateGuardianName({ firstName: "Donald", lastName: "Ashford" }).reason, "reserved-part");
   assert.equal(validateGuardianName({ firstName: "Corvus", lastName: "Mickey" }).reason, "reserved-part");
   assert.equal(validateGuardianName({ firstName: "Pato", lastName: "Donald" }).reason, "reserved-full-name");
@@ -44,6 +55,6 @@ test("gera sugestões estruturadas com duas partes", () => {
     assert.equal(result.valid, true);
     assert.ok(FIRST_NAMES.includes(result.firstName));
     assert.ok(LAST_NAMES.includes(result.lastName));
-    assert.match(result.displayName, /^[A-Za-z]+ [A-Za-z]+$/);
+    assert.match(result.displayName, /^[\p{L}]+ [\p{L}]+$/u);
   }
 });
