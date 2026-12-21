@@ -9,7 +9,8 @@
     "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes",
     "deploy:functions": "firebase deploy --only functions",
     "install:functions": "npm --prefix functions install",
-    "test:rules": "node --test rules-tests/*.test.mjs"
+    "test:rules": "node --test rules-tests/*.test.mjs",
+    "emulators:persistent": "firebase emulators:start --only auth,firestore,functions --import=./.emulator-data --export-on-exit=./.emulator-data"
   },
   "devDependencies": {
     "firebase-tools": "^14.0.0",
