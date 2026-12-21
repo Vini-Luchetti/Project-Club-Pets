@@ -49,6 +49,10 @@ before(async () => {
     await setDoc(doc(db, "wallets", "guardian-a"), {
       balance: 100
     });
+    await setDoc(doc(db, "guardianIds", "GDN-TEST-IMMUTABLE"), {
+      guardianId: "GDN-TEST-IMMUTABLE",
+      status: "active"
+    });
     await setDoc(doc(db, "publicProfiles", "CRV-PRIVATE"), {
       publicId: "CRV-PRIVATE",
       displayName: "Corvusdusk",
@@ -123,4 +127,15 @@ test("a listagem pública exige filtro de visibilidade pública", async () => {
 
   const snapshot = await assertSucceeds(getDocs(publicQuery));
   assert.equal(snapshot.size, 1);
+});
+
+
+test("o registro interno de Guardian ID não pode ser consultado nem alterado pelo cliente", async () => {
+  const db = testEnv.authenticatedContext("guardian-a").firestore();
+
+  await assertFails(getDoc(doc(db, "guardianIds", "GDN-TEST-IMMUTABLE")));
+  await assertFails(setDoc(doc(db, "guardianIds", "GDN-FORGED"), {
+    guardianId: "GDN-FORGED",
+    status: "active"
+  }));
 });
