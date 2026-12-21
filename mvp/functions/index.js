@@ -171,7 +171,8 @@ exports.createCompoundGuardian = onCall(async (request) => {
     }
 
     const guardianId = "GDN-" + crypto.randomBytes(16).toString("hex").toUpperCase();
-    const publicId = "CRV-" + crypto.randomBytes(4).toString("hex").toUpperCase();
+    const publicId = "CRV-" + crypto.randomBytes(8).toString("hex").toUpperCase();
+    const guardianIdRef = db.collection("guardianIds").doc(guardianId);
     const guardian = {
       uid,
       guardianId,
@@ -186,6 +187,14 @@ exports.createCompoundGuardian = onCall(async (request) => {
       updatedAt: FieldValue.serverTimestamp()
     };
 
+    const guardianIdSnap = await tx.get(guardianIdRef);
+    if (guardianIdSnap.exists) throw new HttpsError("aborted", "Não foi possível reservar o identificador. Tente novamente.");
+
+    tx.create(guardianIdRef, {
+      guardianId,
+      status: "active",
+      createdAt: FieldValue.serverTimestamp()
+    });
     tx.create(nameRef, {
       guardianId,
       normalizedFullName: validated.normalizedFullName,
