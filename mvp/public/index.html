@@ -28,10 +28,17 @@
       </div>
 
       <div id="entry" hidden>
-        <p class="muted">Seu Guardião terá um nome e um sobrenome. Gere cinco combinações e escolha a que mais combina com você.</p>
-        <button id="generate-name" class="button secondary" type="button">Gerar combinações de nomes</button>
+        <p class="muted">Crie sua identidade: escolha uma sugestão ou invente seu próprio nome e sobrenome.</p>
+        <div class="name-fields">
+          <label for="first-name">Nome</label>
+          <input id="first-name" name="firstName" type="text" minlength="2" maxlength="24" autocomplete="off" placeholder="Ex.: Davon">
+          <label for="last-name">Sobrenome</label>
+          <input id="last-name" name="lastName" type="text" minlength="2" maxlength="24" autocomplete="off" placeholder="Ex.: Zion">
+        </div>
+        <button id="generate-name" class="button secondary" type="button">Ver sugestões para me inspirar</button>
+        <p class="muted suggestions-label">Ou escolha uma combinação para preencher os campos — você poderá editá-la.</p>
         <div id="name-options" class="name-options" aria-label="Sugestões de nomes compostos"></div>
-        <button id="create-guardian" class="button" type="button" disabled>Confirmar meu Guardião</button>
+        <button id="create-guardian" class="button" type="button">Confirmar meu Guardião</button>
       </div>
 
       <div id="profile" hidden>
