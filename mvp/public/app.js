@@ -182,11 +182,12 @@ async function start() {
   onAuthStateChanged(auth, async (user) => {
     try {
       if (incomingEmailLink) {
-        // A link opened on another browser must not trigger anonymous account creation.
+        // Recovery is an explicit flow: never create a temporary anonymous user here.
         return;
       }
       if (!user) {
-        await signInAnonymously(auth);
+        // Keep the visitor unauthenticated until they choose recovery or new registration.
+        showEntry("Sua sessão está pronta. Você pode recuperar um Guardião existente ou criar uma nova identidade.");
         return;
       }
       await loadGuardian(user);
@@ -295,6 +296,11 @@ async function start() {
     const button = $("create-guardian");
     button.disabled = true;
     try {
+      // Create an anonymous Firebase identity only after the visitor explicitly chooses
+      // to create a new Guardian. Recovery visitors never get an unused anonymous account.
+      if (!auth.currentUser) {
+        await signInAnonymously(auth);
+      }
       const create = httpsCallable(functions, "createCompoundGuardian");
       const result = await create({ firstName, lastName });
       showProfile(result.data.guardian, auth.currentUser);
