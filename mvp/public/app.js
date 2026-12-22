@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/fireba
 import {
   getAuth, onAuthStateChanged, setPersistence, browserLocalPersistence,
   signInAnonymously, sendSignInLinkToEmail, isSignInWithEmailLink,
-  EmailAuthProvider, linkWithCredential
+  EmailAuthProvider, linkWithCredential, signInWithEmailLink, signOut
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import { getFunctions, httpsCallable, connectFunctionsEmulator } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
 import { getFirestore, connectFirestoreEmulator } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
@@ -25,6 +25,7 @@ const warning = $("setup-warning");
 let auth;
 let functions;
 let authFlowHandled = false;
+let incomingEmailLink = false;
 
 function showStatus(message) { status.textContent = message; }
 
@@ -51,49 +52,100 @@ function renderNames(options) {
   });
 }
 
-async function loadGuardian(user) {
-  const getMyGuardian = httpsCallable(functions, "getMyGuardian");
-  const result = await getMyGuardian();
-  if (result.data.exists) {
-    showProfile(result.data.guardian, user);
-  } else {
-    entry.hidden = false;
-    profile.hidden = true;
-    showStatus("Sua sessão está pronta. Escolha uma sugestão ou escreva seu próprio nome e sobrenome.");
-  }
+function showEntry(message) {
+  entry.hidden = false;
+  profile.hidden = true;
+  $("recovery-panel").hidden = false;
+  showStatus(message);
 }
 
-async function completeEmailLink(user) {
-  if (authFlowHandled || !isSignInWithEmailLink(auth, window.location.href)) return false;
-  authFlowHandled = true;
+async function getGuardianForCurrentUser() {
+  const getMyGuardian = httpsCallable(functions, "getMyGuardian");
+  const result = await getMyGuardian();
+  return result.data;
+}
 
-  const email = localStorage.getItem(EMAIL_KEY);
-  const pendingUid = localStorage.getItem(UID_KEY);
-  if (!email || !pendingUid || !user || user.uid !== pendingUid || !user.isAnonymous) {
-    showStatus("Este link foi aberto fora da sessão original. Por segurança, não vinculamos outra conta. Volte ao navegador onde solicitou o link.");
+async function loadGuardian(user) {
+  const data = await getGuardianForCurrentUser();
+  if (data.exists) {
+    showProfile(data.guardian, user);
     return true;
   }
+  entry.hidden = false;
+  profile.hidden = true;
+  $("recovery-panel").hidden = false;
+  showStatus("Sua sessão está pronta. Você pode recuperar um Guardião existente ou criar uma nova identidade.");
+  return false;
+}
 
+async function completeOriginalLink(user) {
+  const email = localStorage.getItem(EMAIL_KEY);
+  const pendingUid = localStorage.getItem(UID_KEY);
+  if (!email || !pendingUid || !user || user.uid !== pendingUid || !user.isAnonymous) return false;
+
+  showStatus("Confirmando o vínculo do e-mail com seu Guardião...");
+  const credential = EmailAuthProvider.credentialWithLink(email, window.location.href);
+  const result = await linkWithCredential(user, credential);
+  localStorage.removeItem(EMAIL_KEY);
+  localStorage.removeItem(UID_KEY);
+  await loadGuardian(result.user);
+  showStatus("E-mail confirmado e vinculado! Seu Guardião manteve a mesma identidade.");
+  history.replaceState({}, document.title, window.location.pathname);
+  return true;
+}
+
+async function confirmRecovery() {
+  const email = $("recovery-email").value.trim().toLowerCase();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showStatus("Informe o mesmo e-mail que foi vinculado ao Guardião.");
+    return;
+  }
+  if (!isSignInWithEmailLink(auth, window.location.href)) {
+    showStatus("Solicite primeiro um novo link de recuperação.");
+    return;
+  }
+
+  const current = auth.currentUser;
+  if (current && !current.isAnonymous) {
+    showStatus("Este navegador já está conectado a outra conta. Não vamos substituí-la automaticamente.");
+    return;
+  }
+
+  const button = $("recover-email-link");
+  button.disabled = true;
   try {
-    showStatus("Confirmando o vínculo do e-mail com seu Guardião...");
-    const credential = EmailAuthProvider.credentialWithLink(email, window.location.href);
-    const result = await linkWithCredential(user, credential);
+    if (current?.isAnonymous) {
+      const existing = await getGuardianForCurrentUser();
+      if (existing.exists) {
+        showStatus("Este navegador já possui outro Guardião. Por segurança, não vamos substituir essa identidade.");
+        return;
+      }
+    }
+
+    showStatus("Validando o link e recuperando seu Guardião...");
+    const result = await signInWithEmailLink(auth, email, window.location.href);
     localStorage.removeItem(EMAIL_KEY);
     localStorage.removeItem(UID_KEY);
-    await loadGuardian(result.user);
-    showStatus("E-mail confirmado e vinculado! Seu Guardião manteve a mesma identidade.");
+    const found = await loadGuardian(result.user);
+    if (!found) {
+      await signOut(auth);
+      showEntry("O e-mail foi autenticado, mas não encontramos um Guardião associado. Nenhuma nova identidade foi criada.");
+      return;
+    }
+    showStatus("Guardião recuperado! Esta é a mesma identidade vinculada anteriormente.");
     history.replaceState({}, document.title, window.location.pathname);
   } catch (error) {
     console.error(error);
     const messages = {
-      "auth/credential-already-in-use": "Este e-mail já está vinculado a outra conta. Não alteramos seu Guardião. Será necessário resolver o conflito com segurança.",
-      "auth/email-already-in-use": "Este e-mail já pertence a outra conta. Seu Guardião atual continua preservado.",
-      "auth/invalid-action-code": "Este link expirou ou já foi utilizado. Solicite um novo link.",
-      "auth/expired-action-code": "Este link expirou. Solicite um novo link."
+      "auth/invalid-action-code": "Este link já foi utilizado ou é inválido. Solicite um novo link.",
+      "auth/expired-action-code": "Este link expirou. Solicite um novo link.",
+      "auth/invalid-email": "O e-mail informado não corresponde ao link.",
+      "auth/user-disabled": "Esta conta está desativada. Entre em contato com o suporte."
     };
-    showStatus(messages[error.code] || "Não foi possível concluir o vínculo. Seu Guardião não foi substituído. Solicite ajuda antes de tentar entrar por outra conta.");
+    showStatus(messages[error.code] || "Não foi possível recuperar o Guardião. A conta atual não foi substituída.");
+  } finally {
+    button.disabled = false;
   }
-  return true;
 }
 
 async function start() {
@@ -116,15 +168,19 @@ async function start() {
   }
 
   await setPersistence(auth, browserLocalPersistence);
+  incomingEmailLink = isSignInWithEmailLink(auth, window.location.href);
+  if (incomingEmailLink) {
+    const savedEmail = localStorage.getItem(EMAIL_KEY);
+    if (savedEmail) $("recovery-email").value = savedEmail;
+    $("recovery-panel").hidden = false;
+    $("recover-email-link").textContent = "Confirmar e recuperar Guardião";
+    showEntry("Link de recuperação detectado. Confirme o e-mail vinculado para acessar seu Guardião.");
+  }
 
   onAuthStateChanged(auth, async (user) => {
     try {
-      if (isSignInWithEmailLink(auth, window.location.href)) {
-        if (!user) {
-          showStatus("Aguardando a sessão original para concluir o vínculo. Não feche este navegador.");
-          return;
-        }
-        await completeEmailLink(user);
+      if (incomingEmailLink) {
+        // A link opened on another browser must not trigger anonymous account creation.
         return;
       }
       if (!user) {
@@ -139,7 +195,7 @@ async function start() {
   });
 
   $("send-email-link").addEventListener("click", async () => {
-    const email = $("guardian-email").value.trim();
+    const email = $("guardian-email").value.trim().toLowerCase();
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       showStatus("Informe um endereço de e-mail válido.");
       return;
@@ -154,14 +210,11 @@ async function start() {
     button.disabled = true;
     try {
       showStatus("Preparando o link de confirmação...");
-      const actionCodeSettings = {
-        url: window.location.origin + window.location.pathname,
-        handleCodeInApp: true
-      };
+      const actionCodeSettings = { url: window.location.origin + window.location.pathname, handleCodeInApp: true };
       await sendSignInLinkToEmail(auth, email, actionCodeSettings);
       localStorage.setItem(EMAIL_KEY, email);
       localStorage.setItem(UID_KEY, user.uid);
-      showStatus("Link solicitado! No emulador, procure a URL no terminal em que os Firebase Emulators estão rodando. Abra o link neste mesmo navegador e perfil para preservar seu Guardião.");
+      showStatus("Link solicitado! No emulador, procure a URL no terminal dos Firebase Emulators e abra neste mesmo navegador.");
     } catch (error) {
       console.error(error);
       const messages = {
@@ -174,6 +227,44 @@ async function start() {
       button.disabled = false;
     }
   });
+
+  $("send-recovery-link").addEventListener("click", async () => {
+    const email = $("recovery-email").value.trim().toLowerCase();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showStatus("Informe o e-mail que foi vinculado ao seu Guardião.");
+      return;
+    }
+    const user = auth.currentUser;
+    if (user && !user.isAnonymous) {
+      showStatus("Este navegador já está conectado a uma conta protegida.");
+      return;
+    }
+    if (user?.isAnonymous) {
+      const existing = await getGuardianForCurrentUser();
+      if (existing.exists) {
+        showStatus("Este navegador já possui um Guardião. Não vamos substituir essa identidade.");
+        return;
+      }
+    }
+    const button = $("send-recovery-link");
+    button.disabled = true;
+    try {
+      const settings = { url: window.location.origin + window.location.pathname, handleCodeInApp: true };
+      await sendSignInLinkToEmail(auth, email, settings);
+      localStorage.setItem(EMAIL_KEY, email);
+      localStorage.removeItem(UID_KEY);
+      showStatus("Link de recuperação solicitado. No emulador, copie o novo link do terminal e abra-o neste navegador.");
+    } catch (error) {
+      console.error(error);
+      showStatus(error.code === "auth/invalid-email"
+        ? "O endereço de e-mail não é válido."
+        : "Não foi possível solicitar a recuperação. Confira as configurações de Authentication.");
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  $("recover-email-link").addEventListener("click", confirmRecovery);
 
   $("generate-name").addEventListener("click", async () => {
     const button = $("generate-name");
