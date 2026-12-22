@@ -46,6 +46,15 @@
         <h2 id="guardian-name"></h2>
         <p class="muted">Sua identidade está salva neste dispositivo.</p>
         <p class="guardian-id" id="guardian-id"></p>
+        <p id="account-state" class="account-state"></p>
+        <div id="email-link-panel" class="account-panel" hidden>
+          <h3>Proteja seu Guardião</h3>
+          <p class="muted">Vincule um e-mail para recuperar esta mesma identidade em caso de troca de navegador ou dispositivo. Não há senha.</p>
+          <label for="guardian-email">Seu e-mail</label>
+          <input id="guardian-email" type="email" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com">
+          <button id="send-email-link" class="button" type="button">Enviar link de confirmação</button>
+          <p class="fine-print">O link será de uso único. Para o teste local, ele aparecerá no terminal dos Firebase Emulators, não será enviado por e-mail.</p>
+        </div>
       </div>
     </section>
 
