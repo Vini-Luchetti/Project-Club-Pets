@@ -13,6 +13,7 @@ Esta pasta contém a nova aplicação, separada do site legado na raiz do reposi
 - Motor de nomes compostos integrado ao novo fluxo de cadastro: cinco sugestões estruturadas, validação no backend, reserva transacional do nome completo e Guardian ID interno separado do UID e do código público.
 - Vínculo de e-mail por link mágico implementado com `linkWithCredential`, preservando a conta anônima e o UID.
 - Recuperação em outro navegador implementada com `signInWithEmailLink`: o usuário confirma o e-mail vinculado e a aplicação consulta o Guardião existente. Não cria Guardião novo durante a recuperação.
+- A autenticação anônima é adiada até o visitante escolher criar um Guardião. A tela de recuperação não cria uma conta anônima intermediária, evitando registros órfãos no Authentication.
 - Plano de identidade e segurança: `../docs/PLANO_IDENTIDADE_E_SEGURANCA.md`.
 
 O projeto Firebase `clube-do-corvo` já foi criado. A configuração web local fica em `public/firebase-config.js`, ignorada pelo Git. Cada ambiente de desenvolvimento precisa configurar seu próprio arquivo a partir de `public/firebase-config.example.js`.
@@ -32,7 +33,7 @@ O projeto Firebase `clube-do-corvo` já foi criado. A configuração web local f
 
 1. Preserve o navegador original com o Guardião Corvus Rex vinculado. Não limpe os dados dele.
 2. Abra outro navegador ou uma janela privada limpa e acesse o mesmo endereço local do servidor Web.
-3. A aplicação cria uma sessão anônima temporária nesse navegador. Não crie um Guardião novo.
+3. A tela de entrada não cria uma conta anônima automaticamente. Selecione a recuperação; não crie um Guardião novo.
 4. No painel **Já tem um Guardião?**, informe o e-mail vinculado e solicite um link de recuperação.
 5. O Auth Emulator não envia e-mails reais: copie o novo link de ação exibido no terminal dos Firebase Emulators.
 6. Abra o link no mesmo navegador secundário em que a solicitação foi feita.
@@ -48,7 +49,7 @@ O link de vinculação inicial é de uso único e não deve ser reutilizado para
 - As Functions validam a sessão autenticada e executam operações privilegiadas no servidor.
 - O cadastro novo utiliza nomes compostos. O fluxo legado permanece no backend temporariamente para compatibilidade.
 - O login Google, exclusão de conta, coleção, adoção, saldo, trocas e ranking ainda não estão implementados.
-- A sessão anônima persiste no navegador atual, mas não equivale a recuperação entre dispositivos. O vínculo de e-mail transforma a mesma identidade anônima em conta autenticável sem criar outro Guardião.
+- A sessão anônima só é criada quando o visitante escolhe criar um Guardião. Ela persiste no navegador atual, mas não equivale a recuperação entre dispositivos. O vínculo de e-mail transforma a mesma identidade anônima em conta autenticável sem criar outro Guardião.
 - A sessão e o vínculo devem ser validados no Auth Emulator antes de habilitar o método no projeto de produção.
 
 ## Região
