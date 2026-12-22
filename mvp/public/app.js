@@ -182,7 +182,15 @@ async function start() {
   onAuthStateChanged(auth, async (user) => {
     try {
       if (incomingEmailLink) {
-        // Recovery is an explicit flow: never create a temporary anonymous user here.
+        // The original linking flow must be completed against the same anonymous UID.
+        // A recovery link in another browser has no matching pending UID and stays explicit.
+        if (authFlowHandled) return;
+        const pendingUid = localStorage.getItem(UID_KEY);
+        if (user?.isAnonymous && pendingUid && user.uid === pendingUid) {
+          authFlowHandled = true;
+          await completeOriginalLink(user);
+        }
+        // Never create or replace a session automatically while processing an email link.
         return;
       }
       if (!user) {
