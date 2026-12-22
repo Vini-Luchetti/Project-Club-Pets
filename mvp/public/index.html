@@ -28,17 +28,28 @@
       </div>
 
       <div id="entry" hidden>
-        <p class="muted">Crie sua identidade: escolha uma sugestão ou invente seu próprio nome e sobrenome.</p>
-        <div class="name-fields">
-          <label for="first-name">Nome</label>
-          <input id="first-name" name="firstName" type="text" minlength="2" maxlength="24" autocomplete="off" placeholder="Ex.: Davon">
-          <label for="last-name">Sobrenome</label>
-          <input id="last-name" name="lastName" type="text" minlength="2" maxlength="24" autocomplete="off" placeholder="Ex.: Zion">
+        <div id="recovery-panel" class="account-panel">
+          <h3>Já tem um Guardião?</h3>
+          <p class="muted">Recupere sua identidade usando o mesmo e-mail que foi vinculado. Um link de uso único será gerado. No teste local, ele aparece no terminal dos Firebase Emulators.</p>
+          <label for="recovery-email">E-mail vinculado</label>
+          <input id="recovery-email" type="email" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com">
+          <button id="send-recovery-link" class="button secondary" type="button">Enviar link de recuperação</button>
+          <button id="recover-email-link" class="button" type="button" hidden>Confirmar e recuperar Guardião</button>
         </div>
-        <button id="generate-name" class="button secondary" type="button">Ver sugestões para me inspirar</button>
-        <p class="muted suggestions-label">Ou escolha uma combinação para preencher os campos — você poderá editá-la.</p>
-        <div id="name-options" class="name-options" aria-label="Sugestões de nomes compostos"></div>
-        <button id="create-guardian" class="button" type="button">Confirmar meu Guardião</button>
+
+        <div id="new-guardian-panel">
+          <p class="muted">Ainda não tem um Guardião? Escolha uma sugestão ou invente seu próprio nome e sobrenome.</p>
+          <div class="name-fields">
+            <label for="first-name">Nome</label>
+            <input id="first-name" name="firstName" type="text" minlength="2" maxlength="24" autocomplete="off" placeholder="Ex.: Davon">
+            <label for="last-name">Sobrenome</label>
+            <input id="last-name" name="lastName" type="text" minlength="2" maxlength="24" autocomplete="off" placeholder="Ex.: Zion">
+          </div>
+          <button id="generate-name" class="button secondary" type="button">Ver sugestões para me inspirar</button>
+          <p class="muted suggestions-label">Ou escolha uma combinação para preencher os campos — você poderá editá-la.</p>
+          <div id="name-options" class="name-options" aria-label="Sugestões de nomes compostos"></div>
+          <button id="create-guardian" class="button" type="button">Confirmar meu Guardião</button>
+        </div>
       </div>
 
       <div id="profile" hidden>
