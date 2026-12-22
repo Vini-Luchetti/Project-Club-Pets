@@ -44,7 +44,7 @@ Esperado: a identidade e o UID do Guardião permanecem os mesmos.
 4. Copiar o link mais recente do terminal do Auth Emulator e abri-lo nesse mesmo navegador.
 5. Confirmar a recuperação.
 
-Esperado: aparece Corvus Rex com o mesmo Guardian ID. A recuperação não cria um Guardião novo.
+Esperado: aparece Corvus Rex com o mesmo Guardian ID. A recuperação não cria um Guardião novo nem uma sessão anônima intermediária. Enquanto o link de recuperação estiver ativo, a criação de outro Guardião fica bloqueada.
 
 ### C. Link reutilizado ou expirado
 
