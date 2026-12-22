@@ -13,7 +13,8 @@ Esta pasta contém a nova aplicação, separada do site legado na raiz do reposi
 - Motor de nomes compostos integrado ao novo fluxo de cadastro: cinco sugestões estruturadas, validação no backend, reserva transacional do nome completo e Guardian ID interno separado do UID e do código público.
 - Vínculo de e-mail por link mágico implementado com `linkWithCredential`, preservando a conta anônima e o UID.
 - Recuperação em outro navegador implementada com `signInWithEmailLink`: o usuário confirma o e-mail vinculado e a aplicação consulta o Guardião existente. Não cria Guardião novo durante a recuperação.
-- A autenticação anônima é adiada até o visitante escolher criar um Guardião. A tela de recuperação não cria uma conta anônima intermediária, evitando registros órfãos no Authentication.
+- A autenticação anônima é adiada até o visitante escolher criar um Guardião. A tela de recuperação não cria uma conta anônima intermediária, evitando novos registros órfãos no Authentication.
+- Quando um link de recuperação é detectado, a criação de Guardião fica suspensa até a conclusão do fluxo; o botão de cadastro também valida o link ativo antes de qualquer criação.
 - O retorno do link de vínculo inicial é processado somente quando o UID anônimo atual corresponde ao UID salvo no início do vínculo; links de recuperação em outro navegador seguem um caminho separado.
 - Contas anônimas históricas já existentes não são apagadas automaticamente. A conta de teste misteriosa deve ser preservada; limpeza de contas não faz parte desta rodada.
 - Plano de identidade e segurança: `../docs/PLANO_IDENTIDADE_E_SEGURANCA.md`.
