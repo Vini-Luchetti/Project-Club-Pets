@@ -173,10 +173,11 @@ async function start() {
     const savedEmail = localStorage.getItem(EMAIL_KEY);
     if (savedEmail) $("recovery-email").value = savedEmail;
     $("recovery-panel").hidden = false;
+    $("new-guardian-panel").hidden = true;
     $("send-recovery-link").hidden = true;
     $("recover-email-link").hidden = false;
     $("recover-email-link").textContent = "Confirmar e recuperar Guardião";
-    showEntry("Link de recuperação detectado. Confirme o e-mail vinculado para acessar seu Guardião.");
+    showEntry("Link de recuperação detectado. Confirme o e-mail vinculado para acessar seu Guardião. A criação de um novo Guardião fica suspensa durante a recuperação.");
   }
 
   onAuthStateChanged(auth, async (user) => {
@@ -295,6 +296,10 @@ async function start() {
   });
 
   $("create-guardian").addEventListener("click", async () => {
+    if (incomingEmailLink || isSignInWithEmailLink(auth, window.location.href)) {
+      showStatus("Conclua ou descarte a recuperação antes de criar um Guardião novo. Nenhuma identidade será criada enquanto este link estiver ativo.");
+      return;
+    }
     const firstName = $("first-name").value.trim();
     const lastName = $("last-name").value.trim();
     if (!firstName || !lastName) {
