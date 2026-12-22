@@ -14,6 +14,8 @@ Esta pasta contém a nova aplicação, separada do site legado na raiz do reposi
 - Vínculo de e-mail por link mágico implementado com `linkWithCredential`, preservando a conta anônima e o UID.
 - Recuperação em outro navegador implementada com `signInWithEmailLink`: o usuário confirma o e-mail vinculado e a aplicação consulta o Guardião existente. Não cria Guardião novo durante a recuperação.
 - A autenticação anônima é adiada até o visitante escolher criar um Guardião. A tela de recuperação não cria uma conta anônima intermediária, evitando registros órfãos no Authentication.
+- O retorno do link de vínculo inicial é processado somente quando o UID anônimo atual corresponde ao UID salvo no início do vínculo; links de recuperação em outro navegador seguem um caminho separado.
+- Contas anônimas históricas já existentes não são apagadas automaticamente. A conta de teste misteriosa deve ser preservada; limpeza de contas não faz parte desta rodada.
 - Plano de identidade e segurança: `../docs/PLANO_IDENTIDADE_E_SEGURANCA.md`.
 
 O projeto Firebase `clube-do-corvo` já foi criado. A configuração web local fica em `public/firebase-config.js`, ignorada pelo Git. Cada ambiente de desenvolvimento precisa configurar seu próprio arquivo a partir de `public/firebase-config.example.js`.
@@ -41,6 +43,10 @@ O projeto Firebase `clube-do-corvo` já foi criado. A configuração web local f
 8. Confirme que o perfil exibido é Corvus Rex e que o Guardian ID é o mesmo do navegador original.
 
 O link de vinculação inicial é de uso único e não deve ser reutilizado para recuperação. A recuperação exige um novo link. Se o navegador secundário já tiver um Guardião próprio, a aplicação bloqueia a substituição automática. Se o e-mail autenticar sem encontrar um Guardião correspondente, a aplicação encerra a sessão e não cria uma identidade nova.
+
+## Roteiro de testes
+
+Consulte `../docs/ROTEIRO_TESTES_AUTENTICACAO.md` para a matriz de testes automatizados e manuais, incluindo preservação das contas de teste.
 
 ## Observações de segurança
 
