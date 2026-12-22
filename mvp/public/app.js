@@ -173,6 +173,8 @@ async function start() {
     const savedEmail = localStorage.getItem(EMAIL_KEY);
     if (savedEmail) $("recovery-email").value = savedEmail;
     $("recovery-panel").hidden = false;
+    $("send-recovery-link").hidden = true;
+    $("recover-email-link").hidden = false;
     $("recover-email-link").textContent = "Confirmar e recuperar Guardião";
     showEntry("Link de recuperação detectado. Confirme o e-mail vinculado para acessar seu Guardião.");
   }
